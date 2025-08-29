@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Zweyx">
+    <meta name="year" content="2025">
+    <meta name="description" content="AI Chatbot - Dự án mã nguồn mở 2025 bởi Zweyx">
+    <title>AI Chatbot - Zweyx Open Source Project</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#3b82f6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AI Chat">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzNiODJmNiIvPgo8cGF0aCBkPSJNMTYgOEMxMy43OTA5IDggMTIgOS43OTA5IDEyIDEyVjIwQzEyIDIyLjIwOTEgMTMuNzkwOSAyNCAxNiAyNEMxOC4yMDkxIDI0IDIwIDIyLjIwOTEgMjAgMjBWMTJDMjAgOS43OTA5IDE4LjIwOTEgOCAxNiA4WiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+Cg==">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="background-elements">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h2>AI Chat</h2>
+                        <span>by Zweyx</span>
+                    </div>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="sidebar-content">
+                <!-- New Chat Button -->
+                <button class="new-chat-btn" id="newChatBtn">
+                    <i class="fas fa-plus"></i>
+                    <span>Cuộc trò chuyện mới</span>
+                </button>
+
+                <!-- Chat History -->
+                <div class="chat-history">
+                    <h3>Lịch sử</h3>
+                    <div class="history-list" id="historyList">
+                        <!-- Chat history items will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Settings -->
+                <div class="sidebar-settings">
+                    <button class="settings-item" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                        <span>Chế độ tối</span>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="themeSwitch">
+                            <label for="themeSwitch"></label>
+                        </div>
+                    </button>
+                    
+                    <button class="settings-item" id="settingsBtn">
+                        <i class="fas fa-cog"></i>
+                        <span>Cài đặt</span>
+                    </button>
+                    
+                    <button class="settings-item" id="aboutBtn">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Về chúng tôi</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Chat Area -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="chat-header">
+                <div class="header-left">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="chat-info">
+                        <div class="ai-avatar">
+                            <i class="fas fa-robot"></i>
+                            <div class="status-indicator online"></div>
+                        </div>
+                        <div class="chat-details">
+                            <h1>AI Assistant</h1>
+                            <span class="status-text" id="statusText">Trực tuyến</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="header-actions">
+                    <button class="action-btn" id="clearChatBtn" title="Xóa cuộc trò chuyện">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                    <button class="action-btn" id="exportBtn" title="Xuất cuộc trò chuyện">
+                        <i class="fas fa-download"></i>
+                    </button>
+                    <button class="action-btn" id="shareBtn" title="Chia sẻ">
+                        <i class="fas fa-share-alt"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Messages Area -->
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Welcome Message -->
+                    <div class="welcome-section">
+                        <div class="welcome-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="welcome-content">
+                            <h2>Xin chào! Tôi là AI Assistant 👋</h2>
+                            <p>Tôi có thể giúp bạn với nhiều tác vụ khác nhau. Hãy bắt đầu cuộc trò chuyện!</p>
+                            
+                            <!-- Quick Actions -->
+                            <div class="quick-actions">
+                                <button class="quick-action" data-prompt="Giải thích về trí tuệ nhân tạo">
+                                    <i class="fas fa-brain"></i>
+                                    <span>Về AI</span>
+                                </button>
+                                <button class="quick-action" data-prompt="Viết một đoạn code Python đơn giản">
+                                    <i class="fas fa-code"></i>
+                                    <span>Lập trình</span>
+                                </button>
+                                <button class="quick-action" data-prompt="Gợi ý một số ý tưởng sáng tạo">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <span>Ý tưởng</span>
+                                </button>
+                                <button class="quick-action" data-prompt="Giúp tôi học tiếng Anh">
+                                    <i class="fas fa-language"></i>
+                                    <span>Ngôn ngữ</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Typing Indicator -->
+                <div class="typing-indicator" id="typingIndicator">
+                    <div class="typing-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="typing-bubble">
+                        <div class="typing-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Input -->
+                <div class="chat-input-container">
+                    <div class="input-wrapper">
+                        <div class="input-actions-left">
+                            <button class="input-action" id="attachBtn" title="Đính kèm file">
+                                <i class="fas fa-paperclip"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="input-field">
+                            <textarea 
+                                id="messageInput" 
+                                placeholder="Nhập tin nhắn của bạn..." 
+                                rows="1"
+                                maxlength="4000"
+                            ></textarea>
+                        </div>
+                        
+                        <div class="input-actions-right">
+                            <button class="input-action" id="voiceBtn" title="Ghi âm">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                            <button class="send-btn" id="sendBtn" disabled>
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="input-footer">
+                        <div class="char-count">
+                            <span id="charCount">0</span>/<span>4000</span>
+                        </div>
+                        <div class="ai-info">
+                            <span>Powered by AI • Made with ❤️ by Zweyx</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Cài đặt</h3>
+                <button class="close-btn" id="closeSettingsBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-content">
+                <div class="settings-section">
+                    <h4>Giao diện</h4>
+                    <div class="setting-item">
+                        <label>Chủ đề:</label>
+                        <select id="themeSelect">
+                            <option value="light">Sáng</option>
+                            <option value="dark">Tối</option>
+                            <option value="auto">Tự động</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label>Kích thước chữ:</label>
+                        <select id="fontSizeSelect">
+                            <option value="small">Nhỏ</option>
+                            <option value="medium">Vừa</option>
+                            <option value="large">Lớn</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h4>Âm thanh</h4>
+                    <div class="setting-item">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="soundEnabled">
+                            <span class="checkmark"></span>
+                            Âm thanh thông báo
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h4>AI</h4>
+                    <div class="setting-item">
+                        <label>Nhà cung cấp:</label>
+                        <select id="aiProviderSelect">
+                            <option value="openai">OpenAI GPT</option>
+                            <option value="gemini">Google Gemini</option>
+                            <option value="anthropic">Anthropic Claude</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Modal -->
+    <div class="modal-overlay" id="aboutModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Về AI Chatbot</h3>
+                <button class="close-btn" id="closeAboutBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-content">
+                <div class="about-content">
+                    <div class="about-logo">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h4>AI Chatbot v1.0.0</h4>
+                    <p>Dự án mã nguồn mở được phát triển bởi <strong>Zweyx</strong></p>
+                    
+                    <div class="about-info">
+                        <div class="info-item">
+                            <i class="fas fa-user"></i>
+                            <span>Nhà phát triển: Zweyx (Mạnh Tiến)</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Sinh năm: 2014</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>Email: manhtien2k14@gmail.com</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fab fa-github"></i>
+                            <span>GitHub: @manhtien-2k14</span>
+                        </div>
+                    </div>
+
+                    <div class="about-actions">
+                        <a href="https://github.com/manhtien-2k14/ai-chatbot" target="_blank" class="btn-primary">
+                            <i class="fab fa-github"></i>
+                            GitHub Repository
+                        </a>
+                        <a href="https://teky.edu.vn/profile/teky-379342" target="_blank" class="btn-secondary">
+                            <i class="fas fa-graduation-cap"></i>
+                            Teky Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Đang kết nối...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>
